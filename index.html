@@ -74,6 +74,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .card figcaption strong { display: block; font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--fg); margin-bottom: 2px; }
 .sub { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 6px 0 0; }
 
+.locked { display: grid; gap: 0; }
+.locked > img, .locked > .lock { grid-area: 1 / 1; }
+.locked img { height: 100%; object-fit: cover; }
+.lock { aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 28px 20px; border-radius: 10px; background: radial-gradient(ellipse at center, rgba(18,20,17,0.62) 0%, rgba(18,20,17,0.25) 55%, rgba(18,20,17,0) 80%); }
+.lock svg { width: 34px; height: 34px; color: var(--fg); opacity: 0.9; flex: none; }
+.lock strong { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.05; letter-spacing: -0.01em; color: var(--fg); }
+.lock .note { max-width: 40ch; font-size: 15.5px; color: #dfe5d8; }
+.lock .tag { justify-self: auto; }
 footer { display: grid; gap: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
 footer p { margin: 0; max-width: 68ch; color: var(--muted); }
 footer p strong { color: var(--fg); font-weight: 600; }
@@ -104,6 +112,20 @@ footer p strong { color: var(--fg); font-weight: 600; }
       <span>Southern Oregon · open to the SF Bay Area</span>
     </div>
   </header>
+
+  <section aria-labelledby="trim">
+    <figure class="locked">
+      <img src="img/trim_preview.jpg" alt="Blurred preview of the robotic trimming cell design" width="1600" height="1000">
+      <div class="lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <span class="tag design">In development</span>
+        <strong id="trim">Robotic trimming cell</strong>
+        <span class="note">A two-arm robotic trimming cell. The renders and drawings are done and kept private while the prototype is built. Walkthrough on request.</span>
+      </div>
+    </figure>
+  </section>
+
+  <hr>
 
   <section aria-labelledby="fleet-bots">
     <div class="head">
