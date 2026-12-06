@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Grower and farm operator. Grow-room automation, an irrigation controller and the Canopy Robotics farm app.">
+<meta property="og:title" content="Jack Iverson">
+<meta property="og:description" content="Grower and farm operator. Grow-room automation, an irrigation controller and the Canopy Robotics farm app.">
+<meta property="og:image" content="https://jackiverson.com/img/controller.jpg">
+<meta property="og:url" content="https://jackiverson.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Jack Iverson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one dark matte column, each build a section with a status tag, short copy, then its renders or screens. */
+:root {
+  --bg: #121411;        /* matte slab, green-biased */
+  --surface: #1a1d18;
+  --line: #2b3028;
+  --fg: #e9ece4;
+  --muted: #a2aa9b;
+  --green: #97c062;     /* Canopy leaf green */
+  --orange: #d26a33;    /* Canopy rust, lifted for text on dark */
+  --orange-deep: #c4561e;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 56px; display: grid; gap: 64px; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 3px; }
+
+header { display: grid; gap: 18px; }
+.brandline { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.brandline img { width: 28px; height: 28px; border-radius: 6px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 7vw, 72px); line-height: 1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lede { font-size: clamp(18px, 2.2vw, 22px); color: var(--fg); max-width: 40ch; margin: 0; text-wrap: balance; }
+.lede em { font-style: normal; color: var(--green); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.facts b { color: var(--fg); font-weight: 500; }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--muted); }
+.contact span.v { color: var(--fg); user-select: all; }
+
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+section { display: grid; gap: 22px; }
+.head { display: grid; gap: 10px; max-width: 68ch; }
+.tag { justify-self: start; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.tag.built { color: var(--green); }
+.tag.design { color: var(--orange); }
+.tag.concept { color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.head p { margin: 0; color: var(--fg); }
+.head ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.head ul li::marker { color: var(--green); }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.phones { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.phones figure img { border-radius: 14px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.cards { display: grid; gap: 22px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.cards.small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.card figcaption { font-family: var(--body); font-size: 14px; line-height: 1.45; color: var(--muted); }
+.card figcaption strong { display: block; font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--fg); margin-bottom: 2px; }
+.sub { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 6px 0 0; }
+
+footer { display: grid; gap: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
+footer p { margin: 0; max-width: 68ch; color: var(--muted); }
+footer p strong { color: var(--fg); font-weight: 600; }
+
+@media (max-width: 520px) {
+  .wrap { gap: 48px; padding-block: 28px 40px; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandline"><img src="img/logo.png" alt="Canopy Robotics logo">Canopy Robotics · founder</div>
+    <h1>Jack Iverson</h1>
+    <p class="lede">Grower and farm operator. I build the tools my crews use, <em>and the robots I want on farms next.</em></p>
+    <ul class="facts">
+      <li><b>10 yrs</b> commercial cannabis</li>
+      <li><b>~15,000 lb</b> record harvest, 2026</li>
+      <li><b>300,000 sq ft</b> canopy managed</li>
+      <li><b>66</b> greenhouses + fields</li>
+      <li>Raised on a commercial berry farm</li>
+    </ul>
+    <div class="contact">
+      <span>Email <span class="v">jacksoniverson@gmail.com</span></span>
+      <span>Instagram <a href="https://www.instagram.com/thejackofallterps/" target="_blank" rel="noopener">@thejackofallterps</a></span>
+      <span>Southern Oregon · open to the SF Bay Area</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="fleet-bots">
+    <div class="head">
+      <span class="tag concept">Concept</span>
+      <h2 id="fleet-bots">The grow-room fleet</h2>
+      <p>A set of machines on one shared drive base, aimed at a lights-out grow: robots take the repetitive work, and people keep the mixing, the judgment calls and harvest day.</p>
+    </div>
+    <div class="cards">
+      <figure class="card">
+        <img src="img/fleet_scrubber.jpg" alt="Render of the table scrubber riding the rails of an empty grow bench" width="1400" height="875" loading="lazy">
+        <figcaption><strong>Table scrubber</strong>Rides the bench rails and scrubs the tables clean between rounds.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/fleet_scrubber_head.jpg" alt="Close render of the scrubber's wash head with twin brush pads" width="1400" height="875" loading="lazy">
+        <figcaption><strong>Scrubber wash head</strong>Twin brush pads and a hose feed on a carriage that tracks the bench edge.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/fleet_spray.jpg" alt="Render of spray towers driving the aisle between benches, fed from a tank by hose reel" width="1400" height="875" loading="lazy">
+        <figcaption><strong>Spray towers</strong>Drive the aisle and spray tops and undersides on both sides, fed by hose reel from the batch tank, or a 15 gal tank trailer on small sites.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/fleet_spray_tower.jpg" alt="Close render of a spray tower misting plants on the bench" width="1400" height="875" loading="lazy">
+        <figcaption><strong>Tower close-up</strong>Nozzles run the full height of the tower to reach the lower canopy.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/fleet_carrier.jpg" alt="Render of four carrier carts set up for clones, harvest, supplies and empty" width="1400" height="875" loading="lazy">
+        <figcaption><strong>Carrier</strong>A robot cart on the same drive base, set up for clones, harvest or supplies, and sized to fit through a standard 30 in door.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="controller">
+    <div class="head">
+      <span class="tag built">Built</span>
+      <h2 id="controller">Irrigation controller</h2>
+      <p>An 8-zone controller for 24 VAC valves, built as the base for better crop-steering software for growers. It ties into the Canopy Robotics app, so watering, feed charts and sensor data sit beside tasks, harvest scheduling and inventory.</p>
+      <ul>
+        <li>Substrate moisture, EC and temperature stream in every minute</li>
+        <li>GrowLink sensors unlocked onto the same vendor-neutral platform</li>
+      </ul>
+    </div>
+    <div class="grid">
+      <figure>
+        <img src="img/controller.jpg" alt="Render of the wall-mounted controller box with a touchscreen showing zone moisture readings" width="1400" height="933" loading="lazy">
+        <figcaption>Controller with touchscreen · enclosure render</figcaption>
+      </figure>
+      <figure>
+        <img src="img/controller_install.jpg" alt="Render of the controller installed with conduit, junction box, valves and probes" width="1400" height="933" loading="lazy">
+        <figcaption>Full install: controller, junction box, valves, probes · render</figcaption>
+      </figure>
+    </div>
+    <h3 class="sub">Field sensors</h3>
+    <div class="cards small">
+      <figure class="card">
+        <img src="img/sensor_wand.jpg" alt="Render of the moisture wand, a cane with a probe at the foot and a screen at the handle" width="900" height="900" loading="lazy">
+        <figcaption><strong>Moisture wand</strong>A walking cane with a substrate probe and a screen, for spot checks down the row.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/sensor_hub.jpg" alt="Render of the probe hub junction box with probe cables below" width="900" height="900" loading="lazy">
+        <figcaption><strong>Probe hub</strong>Up to 8 substrate probes plug in, with one cable run back to the controller.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/sensor_logger.jpg" alt="Render of the soil logger box with a small screen and cable gland" width="900" height="900" loading="lazy">
+        <figcaption><strong>Soil logger</strong>Logs substrate readings every 15 minutes and serves the data over Wi-Fi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="app">
+    <div class="head">
+      <span class="tag built">Built · in daily use</span>
+      <h2 id="app">Canopy Robotics app</h2>
+      <p>The farm operations app my crew runs on their phones, in English and Spanish. I built it with AI coding tools, rolled it out, and ship updates from the crew's feedback.</p>
+      <ul>
+        <li>Tasks by crew, site and room, with the supplies each job needs pulled from inventory</li>
+        <li>Supply and clone inventory with reorder flags, and feed schedules per site and batch tank</li>
+        <li>3D farm map, plant-by-plant greenhouse maps, scouting and SOPs</li>
+        <li>Harvest planner checked against dry-barn space</li>
+        <li>An assistant that turns a spoken callout into a task and saves only after you confirm</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="img/app_irrigation.jpg" alt="Irrigation screens from the Canopy Robotics app showing moisture charts per zone" width="1800" height="1012" loading="lazy">
+      <figcaption>Irrigation screens · real app, sample data</figcaption>
+    </figure>
+    <figure>
+      <img src="img/app_environment.jpg" alt="Environment screens from the Canopy Robotics app showing a day climate plan" width="1800" height="1012" loading="lazy">
+      <figcaption>Climate plan screens · real app, sample data</figcaption>
+    </figure>
+    <div class="phones">
+      <figure>
+        <img src="img/app_map.jpg" alt="Phone screen of the farm map colored by growth stage" width="600" height="1067" loading="lazy">
+        <figcaption>Farm map by stage</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_greenhouse.jpg" alt="Phone screen of a greenhouse plant map with every row color-coded" width="600" height="1067" loading="lazy">
+        <figcaption>Every plant, every row</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_feed.jpg" alt="Phone screen of a site feed schedule with EC program and batch tank size" width="600" height="1067" loading="lazy">
+        <figcaption>Feed schedules per site</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_harvest.jpg" alt="Phone screen of the harvest planner calendar with barn capacity" width="600" height="1067" loading="lazy">
+        <figcaption>Harvest planner</figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <img src="img/app_tasks.jpg" alt="Phone screen of the task list with open and overdue counts and filters by crew and site" width="600" height="1067" loading="lazy">
+        <figcaption>Task management</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_newtask.jpg" alt="Phone screen of a new cleaning task with suggested supplies and equipment" width="600" height="1067" loading="lazy">
+        <figcaption>Tasks pull their supplies</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_inventory.jpg" alt="Phone screen of supply inventory with items tracked and items needing reorder" width="600" height="1067" loading="lazy">
+        <figcaption>Supply inventory</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app_clones.jpg" alt="Phone screen of the clone and strain inventory table" width="600" height="1067" loading="lazy">
+        <figcaption>Clone and strain inventory</figcaption>
+      </figure>
+    </div>
+    <figcaption>Screens shown with demo data.</figcaption>
+  </section>
+
+  <footer>
+    <p><strong>About me.</strong> Ten years growing commercial cannabis, from Bend's traditional market and a solventless hash lab to running a 66-greenhouse farm. In my first season there I rebuilt the SOPs and brought in the biggest harvest in the company's history. I also run Jack of All Terps, a small-batch rosin brand.</p>
+    <div class="contact">
+      <span>Email <span class="v">jacksoniverson@gmail.com</span></span>
+      <span>Instagram <a href="https://www.instagram.com/thejackofallterps/" target="_blank" rel="noopener">@thejackofallterps</a></span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
